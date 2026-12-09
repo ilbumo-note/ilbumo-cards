@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2);font-weight:500}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-Black.woff2);font-weight:900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:P,sans-serif;letter-spacing:-0.03em;background:#000;width:1080px;height:1920px;overflow:hidden}
+.sc{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:250px 180px 400px 90px}
+.brand{position:absolute;left:90px;top:200px;font-size:34px;font-weight:700;opacity:.8}
+.brand b{color:#FF6A3D}
+.a{will-change:transform,opacity}
+.sm{font-size:58px;font-weight:800;line-height:1.3}
+.bg{font-size:128px;font-weight:900;line-height:1.12}
+.num{font-size:230px;font-weight:900;line-height:1;letter-spacing:-0.05em}
+.num small{font-size:96px}
+u{text-decoration:none;background:linear-gradient(#FF6A3D,#FF6A3D) no-repeat 0 85%/var(--w,0%) 34%}
+.note{font-size:36px;font-weight:500;opacity:.75;margin-top:50px;line-height:1.4}
+.pill{display:inline-block;background:#FF6A3D;color:#fff;font-size:50px;font-weight:800;padding:32px 56px;border-radius:80px;margin-top:70px;align-self:flex-start}
+.row{display:flex;align-items:baseline;gap:24px;margin-top:20px}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:40px}
+.tile{background:#fff;color:#1E2B4A;border-radius:28px;padding:34px 34px}
+.tile.hot{background:#FF6A3D;color:#fff}
+.tile .l{font-size:38px;font-weight:800;opacity:.8}
+.tile .n{font-size:108px;font-weight:900;margin-top:12px;letter-spacing:-0.05em;line-height:1}
+.tile .n small{font-size:48px}
+.tile .d{font-size:32px;font-weight:600;opacity:.75;margin-top:12px}
+.gbar{margin-top:30px;background:#2A3A61;border-radius:28px;padding:36px 40px;font-size:48px;font-weight:800;line-height:1.3}
+.gbar b{color:#FF6A3D}
+.logo{width:180px;height:180px;margin:40px auto 0;background:#F7F2E8;border-radius:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#1E2B4A;font-weight:900;font-size:44px;line-height:1.05}
+.plat{background:#2A3A61;border-radius:26px;padding:30px;margin-top:24px;text-align:center}
+.plat .p1{font-size:36px;font-weight:800}
+.plat .p2{font-size:28px;opacity:.75;margin-top:6px}
+.btns{display:flex;gap:16px;justify-content:center;margin-top:20px}
+.btns span{font-size:30px;font-weight:800;padding:14px 30px;border-radius:40px;border:3px solid #fff}
+.btns span.c{background:#FF6A3D;border-color:#FF6A3D}
+</style></head><body>
+
+<div class="sc" id="s1" style="background:#FF6A3D;color:#fff">
+  <div class="brand">일하는 부모 <b style="color:#1E2B4A">●</b> 노트</div>
+  <div class="sm a" id="s1a">초등 3~4학년 키우는 집이라면</div>
+  <div class="bg a" id="s1b" style="margin-top:40px">초3만 받던<br>방과후 50만원,<br><span style="color:#1E2B4A">초4도</span> 받아요?</div>
+</div>
+
+<div class="sc" id="s2" style="background:#1E2B4A;color:#fff">
+  <div class="brand">일하는 부모 <b>●</b> 노트</div>
+  <div class="sm a" id="s2a" style="color:#CFE3DA">2027년부터 초4도 1년에</div>
+  <div class="num a" id="s2b" style="color:#FF6A3D;margin-top:30px"><span id="cnt">0</span><small>만원</small></div>
+  <div class="bg a" id="s2c" style="font-size:100px;margin-top:30px"><u id="u2">방과후 이용권</u></div>
+</div>
+
+<div class="sc" id="s3" style="background:#F7F2E8;color:#1E2B4A">
+  <div class="brand">일하는 부모 <b>●</b> 노트</div>
+  <div class="sm a" id="s3a" style="color:#6B7280">이용권 받는 학년</div>
+  <div class="bg a" id="s3b" style="margin-top:40px;color:#9A9384">초3만</div>
+  <div class="bg a" id="s3c"><u id="u3">→ 초3, 초4</u></div>
+  <div class="note a" id="s3d">교육부 계획 발표, 시행 공고 확인 필요</div>
+</div>
+
+<div class="sc" id="s4" style="background:#1E2B4A;color:#fff;padding:230px 80px 320px 80px;justify-content:flex-start">
+  <div class="brand">일하는 부모 <b>●</b> 노트</div>
+  <div class="sm a" id="s4a" style="color:#CFE3DA;font-size:60px;margin-top:20px">2027 초등 방과후, 한눈에</div>
+  <div class="grid">
+    <div class="tile hot a" id="g1"><div class="l">1년 지원액</div><div class="n">50<small>만원</small></div><div class="d">방과후 수강료 이용권</div></div>
+    <div class="tile a" id="g2"><div class="l">대상 학년</div><div class="n">초3~4</div><div class="d">초4는 2027 신설</div></div>
+    <div class="tile a" id="g3"><div class="l">한 아이 2년</div><div class="n">100<small>만원</small></div><div class="d">초3, 초4 모두 받을 때</div></div>
+    <div class="tile a" id="g4"><div class="l">초1, 2학년</div><div class="n">2<small>시간</small></div><div class="d">매일 무상 돌봄 유지</div></div>
+    <div class="tile a" id="g5"><div class="l">2027 초3</div><div class="n">2018<small>년생</small></div><div class="d">일반 취학 기준</div></div>
+    <div class="tile a" id="g6"><div class="l">2027 초4</div><div class="n">2017<small>년생</small></div><div class="d">새로 이용권 대상</div></div>
+  </div>
+  <div class="gbar a" id="g7">현금이 아니라<br><b>방과후 수강료에 쓰는 이용권</b></div>
+  <div class="note a" id="g8" style="font-size:32px;margin-top:26px">교육부 계획(2026.8.5 업무보고), 시행 공고 확인 필요</div>
+</div>
+
+<div class="sc" id="s5" style="background:#1E2B4A;color:#fff;text-align:center;align-items:stretch">
+  <div class="brand" style="text-align:left">일하는 부모 <b>●</b> 노트</div>
+  <div class="sm a" id="s5a" style="color:#CFE3DA;font-size:44px">아이 키우며 일하는 부모라면</div>
+  <div class="bg a" id="s5b" style="font-size:72px;margin-top:10px">2027 바뀌는 제도<br>매일 정리해요</div>
+  <div class="logo a" id="s5c">일하는<br>부모</div>
+  <div class="plat a" id="s5d"><div class="p1">인스타그램 @ilbumo.note</div><div class="p2">자세한 표는 인스타 게시물에</div><div class="btns"><span class="c">팔로우하기</span></div></div>
+  <div class="plat a" id="s5e"><div class="p1">유튜브 @ilbumo_note</div><div class="btns"><span class="c">구독</span><span>좋아요</span><span>알림 설정</span></div></div>
+</div>
+
+<script>
+const scenes=[["s1",0,2.8],["s2",2.8,5.6],["s3",5.6,8.4],["s4",8.4,13.6],["s5",13.6,17.6]];
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const back=x=>{x=Math.min(Math.max(x,0),1);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function pop(id,t,start,dur=0.25,o='left center'){const e=document.getElementById(id);const p=(t-start)/dur;
+  e.style.opacity=Math.min(Math.max(p,0),1);e.style.transform=`scale(${p<=0?0.6:0.6+0.4*back(p)})`;e.style.transformOrigin=o}
+function up(id,t,start,dur=0.3){const e=document.getElementById(id);const p=ease((t-start)/dur);
+  e.style.opacity=p;e.style.transform=`translateY(${(1-p)*60}px)`}
+function line(id,t,start,dur=0.35){const e=document.getElementById(id);e.style.setProperty('--w',(ease((t-start)/dur)*100)+'%')}
+window.render=function(t){
+  for(const [id,a,b] of scenes){document.getElementById(id).style.display=(t>=a&&t<b)||(id==='s5'&&t>=b)?'flex':'none'}
+  up('s1a',t,0.0,0.2); pop('s1b',t,0.15,0.3);
+  const t2=t-2.8; up('s2a',t2,0,0.2); pop('s2b',t2,0.1,0.25);
+  document.getElementById('cnt').textContent=Math.round(50*ease((t2-0.1)/0.7));
+  up('s2c',t2,0.6,0.25); line('u2',t2,0.85,0.4);
+  const t3=t-5.6; up('s3a',t3,0,0.2); pop('s3b',t3,0.15,0.25); pop('s3c',t3,0.55,0.25); line('u3',t3,0.8,0.35); up('s3d',t3,1.0,0.3);
+  const t4=t-8.4; up('s4a',t4,0,0.2); ['g1','g2','g3','g4','g5','g6'].forEach((g,i)=>pop(g,t4,0.15+i*0.15,0.25,'center')); up('g7',t4,1.2,0.3); up('g8',t4,1.4,0.3);
+  const t5=t-13.6; up('s5a',t5,0,0.2); up('s5b',t5,0.1,0.3); pop('s5c',t5,0.3,0.3,'center'); up('s5d',t5,0.5,0.3); up('s5e',t5,0.7,0.3);
+}
+render(0);
+</script>
+</body></html>

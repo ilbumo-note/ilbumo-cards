@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2);font-weight:400}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2);font-weight:500}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/web/static/woff2/Pretendard-Black.woff2);font-weight:900}
+:root{--navy:#1E2B4A;--cream:#F7F2E8;--coral:#FF6A3D;--mint:#CFE3DA;--line:#E4DCCB;--sub:#6B7280;--card:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:P,sans-serif;background:#999;letter-spacing:-0.02em;color:var(--navy)}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--cream);padding:90px 80px 0}
+.pg{position:absolute;top:56px;right:64px;background:rgba(30,43,74,.12);color:var(--navy);font-weight:600;font-size:26px;padding:8px 20px;border-radius:30px}
+.kick{font-size:36px;font-weight:500;color:var(--sub);margin-top:30px}
+.h{font-size:58px;font-weight:800;line-height:1.25;margin-top:10px}
+.src{position:absolute;left:80px;right:80px;bottom:44px;font-size:21px;color:#9A9384;line-height:1.4}
+.bar{position:absolute;left:80px;right:80px;bottom:110px;background:var(--navy);color:#fff;border-radius:22px;padding:30px 36px;font-size:31px;font-weight:600;display:flex;gap:18px;align-items:center}
+.bar:before{content:"";width:16px;height:16px;border-radius:50%;background:var(--coral);flex:none}
+.hl{color:var(--coral)}
+.cover{background:var(--navy);color:#fff;padding:0}
+.cover .tag{position:absolute;top:90px;left:80px;background:var(--coral);color:#fff;font-weight:800;font-size:30px;padding:10px 24px;border-radius:12px}
+.cover .date{position:absolute;top:96px;left:290px;font-size:28px;color:#AEB7CC;font-weight:500}
+.big{position:absolute;left:80px;top:250px;font-size:300px;font-weight:900;line-height:.9;color:rgba(255,255,255,.06);letter-spacing:-0.06em}
+.ct{position:absolute;left:80px;right:80px;bottom:250px}
+.ct .t0{font-size:64px;font-weight:900;color:#fff;margin-bottom:18px}
+.ct .t1{font-size:44px;font-weight:600;color:#CFE3DA;margin-bottom:24px}
+.ct .t2{font-size:98px;font-weight:900;line-height:1.12;letter-spacing:-0.04em}
+.ct .t2 u{text-decoration:none;box-shadow:inset 0 -26px 0 var(--coral)}
+.brand{position:absolute;bottom:90px;left:80px;font-size:28px;font-weight:700;color:#AEB7CC}
+.brand b{color:var(--coral)}
+.stamp{position:absolute;right:80px;top:300px;width:250px;height:250px;border-radius:50%;border:5px solid var(--coral);color:var(--coral);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);font-weight:900}
+.stamp .a{font-size:30px}.stamp .b{font-size:62px;line-height:1.1}.stamp .c{font-size:24px;font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+.box{background:var(--card);border-radius:26px;padding:40px 36px;border-top:8px solid var(--navy);min-height:330px}
+.box.dark{background:var(--navy);color:#fff;border-top-color:var(--coral)}
+.box .l{font-size:28px;font-weight:600;opacity:.75}
+.box .n{font-size:100px;font-weight:900;letter-spacing:-0.05em;margin-top:20px;line-height:1}
+.box .n small{font-size:40px;font-weight:800;margin-left:4px}
+.box .d{font-size:25px;margin-top:22px;opacity:.7;line-height:1.4}
+.chart{background:#fff;border-radius:26px;padding:46px 44px;margin-top:50px}
+.legend{display:flex;gap:30px;font-size:24px;color:var(--sub);margin-bottom:30px}
+.row{margin-bottom:36px}
+.row .nm{font-size:32px;font-weight:800;margin-bottom:14px}
+.row .nm small{font-size:24px;font-weight:500;color:var(--sub);margin-left:10px}
+.track{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.fill{height:44px;border-radius:10px}
+.track span{font-size:34px;font-weight:800;white-space:nowrap}
+.stack{margin-top:50px;display:flex;flex-direction:column;gap:22px}
+.item{background:#fff;border-radius:24px;padding:34px 38px;display:flex;justify-content:space-between;align-items:center}
+.item .a{font-size:32px;font-weight:700}
+.item .a small{display:block;font-size:24px;font-weight:500;color:var(--sub);margin-top:8px}
+.item .b{font-size:56px;font-weight:900;white-space:nowrap;text-align:right}
+.item .b small{font-size:28px;font-weight:700}
+.item .b em{display:block;font-style:normal;font-size:24px;font-weight:600;color:var(--sub)}
+.total{background:var(--coral);color:#fff}
+.total .a small,.total .b em{color:#FFE2D7}
+.tl{margin-top:50px;background:#fff;border-radius:26px;padding:40px 44px}
+.ev{display:flex;gap:30px;padding:28px 0;border-bottom:2px solid var(--line);align-items:flex-start}
+.ev:last-child{border:none}
+.ev .dt{width:240px;flex:none;font-size:32px;font-weight:800;color:var(--navy)}
+.ev .tx{font-size:31px;font-weight:700;line-height:1.35}
+.ev .tx small{display:block;font-size:24px;color:var(--sub);font-weight:500;margin-top:8px}
+.ev.on{background:var(--navy);color:#fff;margin:10px -24px 0;padding:30px 24px;border-radius:18px}
+.ev.on .dt{color:var(--coral)}.ev.on .tx small{color:#CFE3DA}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:50px;background:#fff;border-radius:26px;overflow:hidden;font-size:27px}
+th{background:var(--navy);color:#fff;font-weight:700;padding:26px 22px;text-align:left}
+td{padding:28px 22px;border-bottom:2px solid var(--line);vertical-align:top;line-height:1.4}
+td:first-child{font-weight:800;width:190px}
+td.new2{color:var(--coral);font-weight:800}
+tr:last-child td{border:none}
+.faq{margin-top:44px;display:flex;flex-direction:column;gap:22px}
+.q{background:#fff;border-radius:22px;padding:32px 36px}
+.q .qq{font-size:31px;font-weight:800}
+.q .qq:before{content:"Q ";color:var(--coral)}
+.q .aa{font-size:26px;color:#4B5563;margin-top:12px;line-height:1.45}
+.end{background:var(--navy);color:#fff;text-align:center}
+.end .kick{color:#AEB7CC;margin-top:120px}
+.end .h{color:#fff}
+.logo{width:250px;height:250px;margin:90px auto 0;background:var(--cream);border-radius:56px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--navy);font-weight:900;font-size:56px;line-height:1.05;position:relative}
+.logo:after{content:"";position:absolute;top:44px;right:44px;width:28px;height:28px;border-radius:50%;background:var(--coral)}
+.end p{font-size:32px;margin-top:60px;line-height:1.5;color:#DDE3EE}
+.btn{display:inline-block;margin-top:50px;background:var(--coral);color:#fff;font-size:38px;font-weight:800;padding:28px 90px;border-radius:60px}
+.end .small{font-size:26px;color:#AEB7CC;margin-top:46px}
+
+.list{margin-top:40px;display:flex;flex-direction:column;gap:16px}
+.li{background:#fff;border-radius:24px;padding:24px 36px;border-left:12px solid var(--navy)}
+.li.c{border-left-color:var(--coral)}
+.li .t{font-size:36px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.li .t em{font-style:normal;font-size:22px;font-weight:700;padding:6px 16px;border-radius:20px;background:var(--mint);white-space:nowrap}
+.li.c .t em{background:#FFE2D7;color:#C2410C}
+.li .d{font-size:26px;color:var(--sub);margin-top:10px;line-height:1.45}
+</style></head><body>
+
+<div class="s cover" id="c1">
+  <div class="tag">교육부 계획</div><div class="date">2026.8.5 업무보고, 10.7 국감 보고</div>
+  <div class="big">2027</div>
+  <div class="stamp"><div class="a">초3만 →</div><div class="b">초3~4</div><div class="c">연 50만원</div></div>
+  <div class="ct">
+    <div class="t0">방과후 프로그램 이용권</div>
+    <div class="t1">초등 3~4학년 키우는 집이라면</div>
+    <div class="t2">2027년엔 초4도<br><u>방과후 연 50만원</u></div>
+  </div>
+  <div class="brand">일하는 부모 <b>●</b> 노트</div>
+  <div class="pg" style="background:rgba(255,255,255,.15);color:#fff">1/6</div>
+</div>
+
+<div class="s" id="c2"><div class="pg">2/6</div>
+  <div class="kick">2027 방과후 이용권,</div><div class="h">숫자로 먼저 볼게요</div>
+  <div class="g2">
+    <div class="box dark"><div class="l">1년 지원액</div><div class="n">50<small>만원</small></div><div class="d">방과후 프로그램 수강료에<br>쓰는 이용권</div></div>
+    <div class="box"><div class="l">대상 학년</div><div class="n">초3~4</div><div class="d">지금은 초3만<br>2027년 초4까지 확대</div></div>
+    <div class="box"><div class="l">한 아이 2년이면</div><div class="n">100<small>만원</small></div><div class="d">초3, 초4 모두 받을 때<br>(예시)</div></div>
+    <div class="box"><div class="l">초1, 2학년</div><div class="n">2<small>시간</small></div><div class="d">매일 무상 돌봄 프로그램<br>지금처럼 유지</div></div>
+  </div>
+  <div class="bar"><span>교육부 계획 발표 단계, <span class="hl">시행 공고 확인 필요</span></span></div>
+  <div class="src">출처: 교육부 하반기 업무계획(2026.8.5), 국정감사 업무보고(2026.10.7), 베이비뉴스, 이데일리, 스마트비즈</div>
+</div>
+
+<div class="s" id="c3"><div class="pg">3/6</div>
+  <div class="kick">지금 vs 2027,</div><div class="h">학년별로 비교하면</div>
+  <table>
+    <tr><th>학년</th><th>지금 (2026)</th><th>2027년부터</th></tr>
+    <tr><td>초1, 2</td><td>매일 2시간<br>무상 맞춤형 프로그램</td><td>그대로 유지</td></tr>
+    <tr><td>초3</td><td>방과후 이용권<br>연 50만원</td><td>계속 지원</td></tr>
+    <tr><td>초4</td><td>이용권 없음</td><td class="new2">방과후 이용권<br>연 50만원 (신설)</td></tr>
+  </table>
+  <div class="bar"><span>2026년 초3은 <span class="hl">희망 지역 중심</span>으로 시작했어요</span></div>
+  <div class="src">출처: 교육부 2026 온동네 초등돌봄, 교육 추진 방안(2026.2.3), 사교육비 경감 대책(2026.4.1), 파이낸셜뉴스</div>
+</div>
+
+<div class="s" id="c4"><div class="pg">4/6</div>
+  <div class="kick">우리 아이도 해당될까?</div><div class="h">2027년 학년으로 보면</div>
+  <div class="tl">
+    <div class="ev"><div class="dt">2020년생</div><div class="tx">초1<small>매일 2시간 무상 돌봄 프로그램</small></div></div>
+    <div class="ev"><div class="dt">2019년생</div><div class="tx">초2<small>매일 2시간 무상 돌봄 프로그램</small></div></div>
+    <div class="ev"><div class="dt">2018년생</div><div class="tx">초3<small>방과후 이용권 연 50만원</small></div></div>
+    <div class="ev on"><div class="dt">2017년생</div><div class="tx">초4, 새로 이용권<small>방과후 이용권 연 50만원</small></div></div>
+  </div>
+  <div class="bar"><span>조기입학, 입학유예는 <span class="hl">실제 학년 기준</span>이에요</span></div>
+  <div class="src">학년은 일반 취학 기준 예시. 대상은 학년 기준으로 운영돼요</div>
+</div>
+
+<div class="s" id="c5"><div class="pg">5/6</div>
+  <div class="kick">많이 물어보는</div><div class="h">질문 4가지</div>
+  <div class="faq">
+    <div class="q"><div class="qq">현금으로 주나요?</div><div class="aa">아니요. 학교 방과후 프로그램 수강료를 낼 때 쓰는 이용권이에요.</div></div>
+    <div class="q"><div class="qq">따로 신청해야 하나요?</div><div class="aa">학교와 교육청 안내를 따라요. 충남은 2027년 '방과후드림'으로 신청과 정산을 합쳐요.</div></div>
+    <div class="q"><div class="qq">모든 학교가 받나요?</div><div class="aa">2026년 초3은 희망 지역 중심으로 시작했어요. 지역마다 달라요, 거주지 교육청 확인.</div></div>
+    <div class="q"><div class="qq">확정된 건가요?</div><div class="aa">교육부가 여러 번 계획을 밝혔어요. 지원 방식은 시행 공고로 나오면 정리해 드릴게요.</div></div>
+  </div>
+  <div class="src">출처: 교육부, 충청뉴스(2026.10.27 충남교육청 방과후드림), 세부는 발표 전</div>
+</div>
+
+<div class="s end" id="c6"><div class="pg" style="background:rgba(255,255,255,.15);color:#fff">6/6</div>
+  <div class="kick">아이 키우며 일하는 분께,</div><div class="h">필요한 정리예요.</div>
+  <div class="logo">일하는<br>부모</div>
+  <p>시행 공고가 나오면 바로 알려드릴게요.<br>팔로우하고 가장 먼저 받아보세요!</p>
+  <div class="btn">팔로우하기</div>
+  <div class="small">초등 3~4학년 키우는 친구에게 공유해 주세요</div>
+</div>
+</body></html>
